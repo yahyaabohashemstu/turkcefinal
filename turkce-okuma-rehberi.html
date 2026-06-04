@@ -15,6 +15,7 @@
   --tr:#e30a17; --tr-soft:#fff4f4; --tr-tint:#fef7f7;
   --ar:#0e8a55; --ar-soft:#eefaf3; --ar-tint:#f4fbf7;
   --gold:#e08a00; --gold-soft:#fff7e6;
+  --mark-bg:#ffe7a3; --mark-fg:#8a5500;
   --accent:#4f46e5; --accent-soft:#eef0ff;
   --good:#16a34a;
   --shadow:0 12px 30px -12px rgba(31,40,80,.22);
@@ -30,6 +31,7 @@ body.dark{
   --tr:#ff5d66; --tr-soft:#2a1518; --tr-tint:#1d1622;
   --ar:#33c98c; --ar-soft:#0f2a20; --ar-tint:#15211e;
   --gold:#f5b53d; --gold-soft:#2a2110;
+  --mark-bg:#4a3a12; --mark-fg:#ffd569;
   --accent:#8b8bff; --accent-soft:#1c2140;
   --good:#34d399;
   --shadow:0 16px 40px -16px rgba(0,0,0,.6);
@@ -176,6 +178,32 @@ input.bi::placeholder{color:var(--muted); font-weight:600; opacity:.8}
 .practice .spk{margin-top:12px; border-color:var(--accent); color:var(--accent)}
 .practice .spk:hover{background:var(--accent); color:#fff}
 
+/* SOLVED EXAMPLES */
+mark{background:var(--mark-bg); color:var(--mark-fg); padding:1px 6px; border-radius:6px; font-weight:800}
+.examples{border-top:1px solid var(--line)}
+.ex-toggle{width:100%; display:flex; align-items:center; gap:10px; background:color-mix(in srgb,var(--sc) 9%,transparent);
+  border:none; padding:12px 18px; cursor:pointer; font-family:var(--ara); font-weight:800; color:var(--sc); font-size:.96rem; transition:.15s}
+.ex-toggle:hover{background:color-mix(in srgb,var(--sc) 16%,transparent)}
+.ex-ttl{flex:1; text-align:start}
+.ex-count{background:var(--sc); color:#fff; border-radius:999px; padding:1px 10px; font-size:.8rem; font-family:var(--lat); font-weight:700}
+.chev{transition:transform .25s; font-size:.85rem}
+.examples.open .chev{transform:rotate(180deg)}
+.examples.open .ex-toggle{border-bottom:1px solid var(--line)}
+.ex-body{display:none; padding:4px 16px 16px}
+.examples.open .ex-body{display:block}
+.ex-pair{display:grid; grid-template-columns:1fr 1fr; direction:ltr; position:relative; margin-top:10px;
+  border:1px solid var(--line); border-radius:12px; overflow:hidden; box-shadow:var(--shadow-sm)}
+.ex-pair::before{content:""; position:absolute; left:50%; top:0; bottom:0; width:1.5px; transform:translateX(-1px); background:var(--line); z-index:1}
+.ex-cell{padding:11px 14px; min-width:0}
+.ex-tr{background:var(--tr-tint); direction:ltr; text-align:left; font-family:var(--lat)}
+.ex-ar{background:var(--ar-tint); direction:rtl; text-align:right; font-family:var(--ara); display:flex; align-items:center; font-weight:600; color:var(--ink)}
+.ans-row{display:flex; gap:8px; align-items:flex-start}
+.ex-idx{flex:none; display:inline-grid; place-items:center; width:23px; height:23px; border-radius:7px; background:var(--sc); color:#fff;
+  font-family:var(--lat); font-weight:800; font-size:.78rem; margin-top:2px}
+.ex-tr .ans{flex:1; font-weight:700; font-size:1.05rem; line-height:1.7; color:var(--ink)}
+.ex-spk{margin-top:9px; padding:3px 10px; font-size:.78rem; display:inline-flex}
+@media(max-width:680px){ .ex-cell{padding:9px 10px} .ex-tr .ans{font-size:.96rem} }
+
 /* card footer */
 .card-foot{display:flex; justify-content:flex-end; gap:10px; padding:12px 18px; border-top:1px solid var(--line)}
 .learn-btn{border:1.5px solid var(--good); color:var(--good); background:transparent; border-radius:12px; padding:8px 16px;
@@ -248,6 +276,7 @@ footer small{display:block; margin-top:8px; opacity:.8}
       <li><span class="dot">٤</span><span>جرّب ملء الفراغ بنفسك في صندوق التمرين ✍️.</span></li>
       <li><span class="dot">٥</span><span>فعّل <b>وضع الاختبار 🧪</b> لإخفاء القوالب واختبار حفظك.</span></li>
       <li><span class="dot">٦</span><span>اضغط <b>«حفظتُ ✓»</b> بعد إتقان كل بطاقة وراقب تقدّمك.</span></li>
+      <li><span class="dot">٧</span><span>طالِع <b>الأمثلة المحلولة 📋</b> أسفل كل بطاقة لترى القالب مطبّقًا عمليًّا.</span></li>
     </ul>
   </div>
 </div>
@@ -363,6 +392,63 @@ const SECTIONS = [
   },
 ];
 
+/* ============================================================
+   SOLVED EXAMPLES  —  أمثلة محلولة مكثّفة لكل قالب
+   <mark> يحيط بالجزء الذي يكتبه الطالب في الفراغ
+============================================================ */
+const EXAMPLES = {
+  kisiler:{ items:[
+    {ar:"نصٌّ عن صديقَين: عليّ وإيجه، لعبا معًا في الحديقة.", tr:"Hikâyedeki kişiler <mark>Ali</mark> ve <mark>Ece</mark>'dir."},
+    {ar:"قصة عن وَلي وسِلين وهما يساعدان جدّتهما.", tr:"Hikâyedeki kişiler <mark>Veli</mark> ve <mark>Selin</mark>'dir."},
+    {ar:"نصّ بطلاه إيفه ودِنيز، ذهبا في رحلة قصيرة.", tr:"Hikâyedeki kişiler <mark>Efe</mark> ve <mark>Deniz</mark>'dir."},
+  ]},
+  mekan:{ items:[
+    {ar:"تدور أحداث القصة داخل البيت.", tr:"Olay <mark>ev</mark>de geçmektedir."},
+    {ar:"جرت الأحداث في مدينة إسطنبول. (اسم عَلَم ⇐ نضع فاصلة عُليا)", tr:"Olay <mark>İstanbul</mark>'da geçmektedir."},
+    {ar:"وقعت الأحداث في الغابة.", tr:"Olay <mark>orman</mark>da geçmektedir."},
+  ]},
+  zaman:{ items:[
+    {ar:"حدثت القصة في فصل الشتاء.", tr:"Olay <mark>kış</mark> zamanında yaşanmıştır."},
+    {ar:"وقعت الأحداث في الصباح.", tr:"Olay <mark>sabah</mark> zamanında yaşanmıştır."},
+    {ar:"جرت القصة في فصل الصيف.", tr:"Olay <mark>yaz</mark> zamanında yaşanmıştır."},
+  ]},
+  olay:{ items:[
+    {ar:"يحكي النص أنّ أردا عثر على قطته الضائعة.", tr:"Olay, <mark>Arda</mark>'nın <mark>kayıp kedisini bulması</mark> olmasıdır."},
+    {ar:"تروي القصة أنّ تونا ساعد صديقه المريض.", tr:"Olay, <mark>Tuna</mark>'nın <mark>arkadaşına yardım etmesi</mark> olmasıdır."},
+    {ar:"يحكي النص أنّ لارا زرعت شجرة في الحديقة.", tr:"Olay, <mark>Lara</mark>'nın <mark>bir ağaç dikmesi</mark> olmasıdır."},
+  ]},
+  problem:{ items:[
+    {ar:"يتحدث النص عن قلة المياه في القرية.", tr:"Metindeki problem, <mark>su kıtlığı</mark> olmasıdır."},
+    {ar:"يشكو النص من تلوّث البيئة.", tr:"Metindeki problem, <mark>çevre kirliliği</mark> olmasıdır."},
+    {ar:"يتناول النص مشكلة ازدحام المرور.", tr:"Metindeki problem, <mark>trafik sorunu</mark> olmasıdır."},
+  ]},
+  cozum:{ items:[
+    {ar:"لحل مشكلة قلة الماء: نرشّد استهلاك الماء.", tr:"Bence çözüm, <mark>su tasarrufu</mark> yapmaktır."},
+    {ar:"لمواجهة التلوّث: نقوم بإعادة التدوير.", tr:"Bence çözüm, <mark>geri dönüşüm</mark> yapmaktır."},
+    {ar:"لحل مشكلة الأوساخ: نقوم بالتنظيف.", tr:"Bence çözüm, <mark>temizlik</mark> yapmaktır."},
+  ]},
+  gerekce:{ title:"📋 نماذج كاملة: مشكلة + حل + سبب", items:[
+    {ar:"إجابة كاملة عن مشكلة قلة الماء (لاحِظ جملة السبب في النهاية).", tr:"Metindeki problem, su kıtlığı olmasıdır. Bence çözüm, su tasarrufu yapmaktır. <mark>Çünkü bu şekilde problemi çözebiliriz.</mark>"},
+    {ar:"إجابة كاملة عن مشكلة تلوّث البيئة.", tr:"Metindeki problem, çevre kirliliği olmasıdır. Bence çözüm, geri dönüşüm yapmaktır. <mark>Çünkü bu şekilde problemi çözebiliriz.</mark>"},
+  ]},
+  olumlu:{ title:"🔍 شرح القالب جملةً جملة", items:[
+    {ar:"أعجبني هذا النص كثيرًا.", tr:"Bu metni çok beğendim."},
+    {ar:"لأنّ لغة النص واضحة جدًا ومفهومة.", tr:"Çünkü metnin dili çok açık ve anlaşılır."},
+    {ar:"كما أنّ موضوعه مثير جدًا للاهتمام.", tr:"Ayrıca konusu çok ilginç."},
+    {ar:"وقد علّمني النص أشياء جديدة.", tr:"Metin bana yeni şeyler öğretti."},
+  ]},
+  olumsuz:{ title:"🔍 شرح القالب جملةً جملة", items:[
+    {ar:"وجدتُ هذا النص ناقصًا قليلًا.", tr:"Bu metni biraz eksik buldum."},
+    {ar:"لأنّ الجمل طويلة جدًا وأحيانًا يصعب فهمها.", tr:"Çünkü cümleler çok uzun ve bazen anlamak zor."},
+    {ar:"كان يمكن استخدام جمل أقصر وأبسط.", tr:"Daha kısa ve basit cümleler kullanılabilirdi."},
+  ]},
+  anafikir:{ items:[
+    {ar:"نصّ تكرّرت فيه كلمة «الطبيعة» كثيرًا.", tr:"Metnin konusu <mark>doğa</mark>dır."},
+    {ar:"نصّ تتكرّر فيه كلمة «الصداقة».", tr:"Metnin konusu <mark>arkadaşlık</mark>tır."},
+    {ar:"نصّ موضوعه المتكرّر هو «المحبّة».", tr:"Metnin konusu <mark>sevgi</mark>dir."},
+  ]},
+};
+
 const TOTAL = SECTIONS.reduce((n,s)=>n+s.items.length,0);
 
 /* ============================================================
@@ -468,6 +554,29 @@ SECTIONS.forEach(sec=>{
     const noteStrip = (!it.question && it.noteAr) ? `
       <div class="note-strip"><span class="lbl">📝 ملاحظة</span><p class="notetext">${esc(it.noteAr)}</p></div>` : "";
 
+    // solved examples (collapsible, open by default)
+    const exData = EXAMPLES[it.id];
+    let examplesBlock = "";
+    if(exData && exData.items && exData.items.length){
+      const exRows = exData.items.map((ex,idx)=>{
+        const plain = ex.tr.replace(/<\/?mark>/g,"");
+        return `
+        <div class="ex-pair">
+          <div class="ex-cell ex-tr">
+            <div class="ans-row"><span class="ex-idx">${idx+1}</span><span class="ans">${ex.tr}</span></div>
+            <button class="spk ex-spk" data-text="${esc(plain)}">🔊 Dinle</button>
+          </div>
+          <div class="ex-cell ex-ar">${esc(ex.ar)}</div>
+        </div>`;
+      }).join("");
+      const exTitle = exData.title || "📋 أمثلة محلولة — Çözümlü Örnekler";
+      examplesBlock = `
+      <div class="examples open">
+        <button class="ex-toggle"><span class="ex-ttl">${esc(exTitle)}</span><span class="ex-count">${exData.items.length}</span><span class="chev">▾</span></button>
+        <div class="ex-body">${exRows}</div>
+      </div>`;
+    }
+
     cards += `
       <article class="card" data-id="${it.id}">
         <div class="card-top">
@@ -482,6 +591,7 @@ SECTIONS.forEach(sec=>{
         <div class="pair">${rows}</div>
         ${practice}
         ${noteStrip}
+        ${examplesBlock}
         <div class="card-foot">
           <button class="learn-btn" data-learn="${it.id}"><span class="bx">☐</span> حفظتُ هذا</button>
         </div>
@@ -563,6 +673,10 @@ document.addEventListener("click", e=>{
     speak(s.replace(/\s+/g," ").trim() || "boş", sa);
     return;
   }
+
+  // examples expand/collapse
+  const xt = e.target.closest(".ex-toggle");
+  if(xt){ xt.closest(".examples").classList.toggle("open"); return; }
 
   // learn toggle
   const lb = e.target.closest("[data-learn]");
