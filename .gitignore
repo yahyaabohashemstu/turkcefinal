@@ -1,0 +1,11 @@
+# Source curriculum PDFs — kept local, not published
+*.pdf
+
+# Local preview / dev helper (python http.server config)
+.claude/
+
+# OS & editor cruft
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp

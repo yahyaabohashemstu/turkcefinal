@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>دليل القراءة التركية • Türkçe Okuma Rehberi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+/* ===================== THEME TOKENS ===================== */
+:root{
+  --bg:#eef1f8; --bg-grad1:#e7ecfb; --bg-grad2:#f7f1ee;
+  --card:#ffffff; --ink:#1d2330; --muted:#5d6678; --line:#e4e7f0;
+  --tr:#e30a17; --tr-soft:#fff4f4; --tr-tint:#fef7f7;
+  --ar:#0e8a55; --ar-soft:#eefaf3; --ar-tint:#f4fbf7;
+  --gold:#e08a00; --gold-soft:#fff7e6;
+  --accent:#4f46e5; --accent-soft:#eef0ff;
+  --good:#16a34a;
+  --shadow:0 12px 30px -12px rgba(31,40,80,.22);
+  --shadow-sm:0 4px 14px -6px rgba(31,40,80,.20);
+  --radius:20px;
+  --s1:#4f46e5; --s2:#0e9f6e; --s3:#d97706; --s4:#db2777;
+  --lat:"Poppins","Segoe UI",system-ui,sans-serif;
+  --ara:"Cairo","Tajawal","Segoe UI",Tahoma,sans-serif;
+}
+body.dark{
+  --bg:#0e1220; --bg-grad1:#121a30; --bg-grad2:#1a1525;
+  --card:#171d2e; --ink:#e9ecf5; --muted:#9aa4b8; --line:#2a3350;
+  --tr:#ff5d66; --tr-soft:#2a1518; --tr-tint:#1d1622;
+  --ar:#33c98c; --ar-soft:#0f2a20; --ar-tint:#15211e;
+  --gold:#f5b53d; --gold-soft:#2a2110;
+  --accent:#8b8bff; --accent-soft:#1c2140;
+  --good:#34d399;
+  --shadow:0 16px 40px -16px rgba(0,0,0,.6);
+  --shadow-sm:0 6px 18px -8px rgba(0,0,0,.55);
+  --s1:#8b8bff; --s2:#34d399; --s3:#fbbf24; --s4:#f472b6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:96px}
+body{
+  margin:0; font-family:var(--ara); color:var(--ink); line-height:1.7;
+  background:
+    radial-gradient(1100px 540px at 88% -8%, var(--bg-grad1), transparent 60%),
+    radial-gradient(900px 520px at 8% 4%, var(--bg-grad2), transparent 55%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+.lat{font-family:var(--lat)}
+
+/* ===================== HERO ===================== */
+.hero{max-width:1120px; margin:0 auto; padding:40px 22px 8px; text-align:center}
+.crown{font-size:46px; line-height:1; filter:drop-shadow(0 6px 10px rgba(0,0,0,.15))}
+.hero h1{margin:.35em 0 .15em; font-size:clamp(1.7rem,4.6vw,2.9rem); font-weight:900; letter-spacing:-.5px;
+  background:linear-gradient(100deg,var(--s1),var(--s4) 55%,var(--s3)); -webkit-background-clip:text; background-clip:text; color:transparent}
+.hero .tr-title{font-family:var(--lat); font-weight:700; font-size:clamp(1rem,2.4vw,1.35rem); color:var(--muted); letter-spacing:.3px}
+.hero p.lead{max-width:680px; margin:14px auto 0; color:var(--muted); font-size:1.05rem}
+
+/* how-to */
+.howto{max-width:1120px; margin:22px auto 6px; padding:0 22px}
+.howto-inner{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; box-shadow:var(--shadow-sm)}
+.howto h3{margin:0 0 10px; font-size:1.05rem; display:flex; align-items:center; gap:8px}
+.howto ul{margin:0; padding:0; list-style:none; display:grid; gap:9px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.howto li{display:flex; gap:10px; align-items:flex-start; font-size:.95rem; color:var(--ink)}
+.howto li .dot{flex:none; width:26px; height:26px; border-radius:9px; display:grid; place-items:center; font-size:.95rem;
+  background:var(--accent-soft); color:var(--accent); font-weight:800}
+
+/* ===================== STICKY NAV ===================== */
+.nav{position:sticky; top:0; z-index:50; margin-top:18px;
+  backdrop-filter:saturate(160%) blur(10px); background:color-mix(in srgb,var(--card) 82%, transparent);
+  border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+.nav-in{max-width:1120px; margin:0 auto; padding:10px 18px; display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.brand{font-weight:800; font-size:.95rem; display:flex; align-items:center; gap:7px; white-space:nowrap}
+.brand .lat{font-size:.8rem; color:var(--muted)}
+.pills{display:flex; gap:6px; flex-wrap:wrap; flex:1; justify-content:center}
+.pill{border:1px solid var(--line); background:var(--card); color:var(--muted); padding:6px 12px; border-radius:999px;
+  font-size:.85rem; font-weight:700; cursor:pointer; text-decoration:none; transition:.18s; display:flex; gap:6px; align-items:center}
+.pill:hover{color:var(--ink); border-color:var(--accent)}
+.pill.active{color:#fff; border-color:transparent; background:var(--accent); box-shadow:var(--shadow-sm)}
+.pill .n{width:18px; height:18px; border-radius:6px; background:color-mix(in srgb,var(--accent) 16%,transparent);
+  display:grid; place-items:center; font-size:.72rem; color:var(--accent)}
+.pill.active .n{background:rgba(255,255,255,.25); color:#fff}
+.tools{display:flex; gap:7px; align-items:center}
+.tbtn{border:1px solid var(--line); background:var(--card); color:var(--ink); width:40px; height:40px; border-radius:12px;
+  display:grid; place-items:center; cursor:pointer; font-size:1.05rem; transition:.18s}
+.tbtn:hover{border-color:var(--accent); transform:translateY(-1px)}
+.tbtn.on{background:var(--accent); color:#fff; border-color:transparent}
+.tbtn.danger:hover{border-color:var(--tr); color:var(--tr)}
+
+/* progress */
+.progress-wrap{max-width:1120px; margin:14px auto 0; padding:0 22px; display:flex; align-items:center; gap:12px}
+.bar{flex:1; height:12px; background:var(--line); border-radius:999px; overflow:hidden; position:relative}
+.bar i{position:absolute; inset:0 auto 0 0; width:0%; border-radius:999px;
+  background:linear-gradient(90deg,var(--s2),var(--s1)); transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.progress-wrap b{font-weight:800; font-size:.92rem; white-space:nowrap}
+.progress-wrap .lat{color:var(--muted); font-weight:600; font-size:.8rem}
+
+/* ===================== SECTIONS ===================== */
+main{max-width:1120px; margin:0 auto; padding:10px 22px 40px}
+.section{margin-top:40px; scroll-margin-top:96px}
+.sec-head{display:flex; align-items:center; gap:14px; margin-bottom:6px}
+.sec-emoji{width:54px; height:54px; flex:none; border-radius:16px; display:grid; place-items:center; font-size:1.7rem;
+  background:color-mix(in srgb,var(--sc) 16%,transparent); box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--sc) 35%,transparent)}
+.sec-head h2{margin:0; font-size:1.5rem; font-weight:900; display:flex; flex-wrap:wrap; align-items:baseline; gap:10px}
+.sec-head h2 .lat{font-size:1rem; color:var(--sc); font-weight:700}
+.sec-num{font-family:var(--lat); font-weight:800; color:var(--sc); font-size:.85rem; letter-spacing:1px}
+.sec-intro{color:var(--muted); margin:2px 0 16px; padding-inline-start:68px; font-size:.98rem}
+@media(max-width:560px){.sec-intro{padding-inline-start:0}}
+
+/* ===================== CARD ===================== */
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);
+  overflow:hidden; margin-bottom:20px; transition:.25s}
+.card.learned{box-shadow:0 0 0 2px var(--good), var(--shadow)}
+.card-top{display:flex; align-items:center; gap:12px; padding:14px 18px; border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--sc) 8%,transparent),transparent)}
+.badge-n{width:40px; height:40px; flex:none; border-radius:12px; background:var(--sc); color:#fff; font-family:var(--lat);
+  font-weight:800; display:grid; place-items:center; font-size:1.05rem; box-shadow:var(--shadow-sm)}
+.card-titles{flex:1; min-width:0}
+.card-titles .tt{display:block; font-family:var(--lat); font-weight:700; font-size:1.12rem; color:var(--ink); line-height:1.3}
+.card-titles .ta{display:block; font-size:.92rem; color:var(--muted); font-weight:700}
+.ico{font-size:1.5rem}
+.learned-flag{flex:none; font-size:.78rem; font-weight:800; color:var(--good); display:none; align-items:center; gap:5px}
+.card.learned .learned-flag{display:flex}
+
+/* THE FACING GRID — TR left / AR right, precise rows */
+.pair{display:grid; grid-template-columns:1fr 1fr; direction:ltr; position:relative}
+.pair::before{content:""; position:absolute; left:50%; top:0; bottom:0; width:2px; transform:translateX(-1px);
+  background:linear-gradient(180deg,transparent,var(--line) 12%,var(--line) 88%,transparent); z-index:1}
+.cell{padding:16px 18px; min-width:0}
+.cell + .cell{}
+.row-sep .cell{border-top:1px dashed var(--line)}
+.cell-tr{background:var(--tr-tint); direction:ltr; text-align:left; font-family:var(--lat)}
+.cell-ar{background:var(--ar-tint); direction:rtl; text-align:right; font-family:var(--ara)}
+
+/* side flag header */
+.flag{display:inline-flex; align-items:center; gap:6px; font-size:.7rem; font-weight:800; letter-spacing:.5px;
+  padding:3px 9px; border-radius:999px; margin-bottom:10px; text-transform:uppercase}
+.flag-tr{background:var(--tr-soft); color:var(--tr)}
+.flag-ar{background:var(--ar-soft); color:var(--ar); font-family:var(--ara); letter-spacing:0}
+
+.lbl{display:block; font-size:.72rem; font-weight:800; color:var(--muted); letter-spacing:.4px; margin-bottom:4px; text-transform:uppercase}
+.cell-ar .lbl{letter-spacing:0}
+.qtext{font-size:1.06rem; font-weight:600; color:var(--ink); margin:0}
+.extext{font-size:1.02rem; color:var(--ink); margin:0; font-weight:600}
+.notetext{font-size:.95rem; color:var(--muted); margin:0; font-weight:600}
+
+/* speak button */
+.spk{margin-top:8px; border:1px solid var(--tr); color:var(--tr); background:transparent; border-radius:10px;
+  padding:5px 11px; font-size:.82rem; font-weight:700; cursor:pointer; display:inline-flex; gap:6px; align-items:center;
+  font-family:var(--lat); transition:.16s}
+.spk:hover{background:var(--tr); color:#fff}
+.spk:active{transform:scale(.96)}
+.spk.playing{background:var(--tr); color:#fff; animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.7}}
+
+/* MEMORIZE box (gold) */
+.memorize{position:relative; border:2px dashed var(--gold); background:var(--gold-soft); border-radius:14px; padding:12px 14px}
+.mem-lbl{display:flex; align-items:center; gap:6px; font-size:.74rem; font-weight:800; color:var(--gold); letter-spacing:.4px;
+  text-transform:uppercase; margin-bottom:7px; font-family:var(--lat)}
+.mem-lbl .ara{font-family:var(--ara); letter-spacing:0}
+.mem-text{font-family:var(--lat); direction:ltr; text-align:left; font-size:1.18rem; font-weight:700; color:var(--ink); line-height:1.55}
+.mem-text.long{font-size:1.04rem; line-height:1.6}
+.bd{display:inline-block; min-width:54px; border-bottom:2.5px dotted var(--tr); color:var(--tr); font-weight:800;
+  text-align:center; margin:0 2px; transform:translateY(2px)}
+
+/* practice (fill the blank) */
+.practice{padding:14px 18px 16px; border-top:1px solid var(--line); background:color-mix(in srgb,var(--accent) 4%,transparent)}
+.practice h4{margin:0 0 10px; font-size:.92rem; display:flex; align-items:center; gap:7px; color:var(--accent)}
+.psent{font-family:var(--lat); direction:ltr; text-align:left; font-size:1.12rem; font-weight:600; line-height:2.1; color:var(--ink)}
+.psent .pp{white-space:pre-wrap}
+input.bi{font-family:var(--lat); border:none; border-bottom:2.5px solid var(--accent); background:color-mix(in srgb,var(--accent) 8%,transparent);
+  color:var(--ink); font-size:1rem; font-weight:700; padding:2px 8px; border-radius:8px 8px 0 0; min-width:120px; text-align:center;
+  outline:none; transition:.15s}
+input.bi:focus{background:color-mix(in srgb,var(--accent) 16%,transparent); border-color:var(--s4)}
+input.bi::placeholder{color:var(--muted); font-weight:600; opacity:.8}
+.practice .spk{margin-top:12px; border-color:var(--accent); color:var(--accent)}
+.practice .spk:hover{background:var(--accent); color:#fff}
+
+/* card footer */
+.card-foot{display:flex; justify-content:flex-end; gap:10px; padding:12px 18px; border-top:1px solid var(--line)}
+.learn-btn{border:1.5px solid var(--good); color:var(--good); background:transparent; border-radius:12px; padding:8px 16px;
+  font-weight:800; font-size:.9rem; cursor:pointer; display:inline-flex; gap:7px; align-items:center; transition:.18s; font-family:var(--ara)}
+.learn-btn:hover{background:color-mix(in srgb,var(--good) 12%,transparent)}
+.card.learned .learn-btn{background:var(--good); color:#fff; border-color:var(--good)}
+
+/* full-width note strip (for section 3 / gerekçe) */
+.note-strip{padding:12px 18px; border-top:1px dashed var(--line); background:var(--ar-tint); direction:rtl; text-align:right}
+
+/* ===================== TEST MODE ===================== */
+body.test .memorize:not(.revealed){cursor:pointer}
+body.test .memorize:not(.revealed) .mem-text{filter:blur(7px); user-select:none; pointer-events:none}
+body.test .memorize:not(.revealed)::after{content:"👁  اضغط للكشف"; position:absolute; inset:0; display:grid; place-items:center;
+  font-family:var(--ara); font-weight:800; color:var(--accent); background:color-mix(in srgb,var(--gold-soft) 60%,transparent); border-radius:12px}
+body.test .test-hint{display:flex !important}
+.test-hint{display:none; align-items:center; gap:8px; justify-content:center; margin:8px auto 0; max-width:1120px;
+  color:var(--accent); font-weight:800; font-size:.9rem; padding:0 22px}
+
+/* ===================== FOOTER ===================== */
+footer{text-align:center; padding:30px 22px 50px; color:var(--muted)}
+footer .big{font-size:1.3rem; font-weight:900; color:var(--ink)}
+footer .lat{color:var(--s1)}
+footer small{display:block; margin-top:8px; opacity:.8}
+
+/* toast */
+#toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(120px); z-index:200;
+  background:var(--ink); color:var(--card); padding:13px 22px; border-radius:14px; font-weight:800; box-shadow:var(--shadow);
+  transition:transform .4s cubic-bezier(.2,1.2,.3,1); max-width:90vw; text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+/* confetti */
+.confetti{position:fixed; top:-20px; z-index:300; font-size:20px; pointer-events:none; animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg); opacity:.2}}
+
+/* ===================== RESPONSIVE ===================== */
+@media(max-width:680px){
+  .cell{padding:13px 13px}
+  .mem-text{font-size:1.02rem}
+  .psent{font-size:1rem; line-height:2}
+  .card-top{padding:12px 13px}
+  .pills{order:3; width:100%}
+}
+@media print{
+  .nav,.tools,.howto,.test-hint,.spk,.card-foot,.progress-wrap{display:none !important}
+  body{background:#fff}
+  body.test .memorize:not(.revealed) .mem-text{filter:none}
+  body.test .memorize:not(.revealed)::after{display:none}
+  .card{break-inside:avoid; box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="crown">📚✨</div>
+  <h1>دليل القراءة والفهم في اللغة التركية</h1>
+  <div class="tr-title lat">Türkçe Okuma &amp; Anlama Rehberi</div>
+  <p class="lead">رفيقك الذكي للاستعداد للامتحان: على <b style="color:var(--ar)">اليمين</b> الشرح بالعربية لتفهم،
+  وعلى <b style="color:var(--tr)">اليسار</b> القالب التركي لتحفظ — متقابلان تمامًا.</p>
+</header>
+
+<div class="howto">
+  <div class="howto-inner">
+    <h3>🧭 كيف تستخدم هذه الصفحة؟</h3>
+    <ul>
+      <li><span class="dot">١</span><span>اقرأ الشرح بالعربي على <b>اليمين</b> لتفهم المقصود.</span></li>
+      <li><span class="dot">٢</span><span>احفظ القالب التركي على <b>اليسار</b> (الصندوق الذهبي ⭐).</span></li>
+      <li><span class="dot">٣</span><span>اضغط <b>🔊</b> لتسمع النطق التركي الصحيح.</span></li>
+      <li><span class="dot">٤</span><span>جرّب ملء الفراغ بنفسك في صندوق التمرين ✍️.</span></li>
+      <li><span class="dot">٥</span><span>فعّل <b>وضع الاختبار 🧪</b> لإخفاء القوالب واختبار حفظك.</span></li>
+      <li><span class="dot">٦</span><span>اضغط <b>«حفظتُ ✓»</b> بعد إتقان كل بطاقة وراقب تقدّمك.</span></li>
+    </ul>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="nav-in">
+    <div class="brand">📖 <span>الدليل</span> <span class="lat">Rehber</span></div>
+    <div class="pills" id="pills"></div>
+    <div class="tools">
+      <button class="tbtn" id="testBtn" title="وضع الاختبار">🧪</button>
+      <button class="tbtn" id="themeBtn" title="الوضع الليلي">🌙</button>
+      <button class="tbtn danger" id="resetBtn" title="إعادة ضبط التقدّم">↺</button>
+    </div>
+  </div>
+  <div class="progress-wrap">
+    <b id="progTxt" dir="ltr" style="font-variant-numeric:tabular-nums">0 / 10</b>
+    <div class="bar"><i id="progBar"></i></div>
+    <span class="lat" id="progPct" dir="ltr">0%</span>
+  </div>
+  <div class="test-hint">🧪 وضع الاختبار مفعّل — القوالب مخفية، اضغط على أي صندوق ذهبي لكشفه.</div>
+</nav>
+
+<main id="app"></main>
+
+<footer>
+  <div class="big">بالتوفيق يا بطل! <span class="lat">Başarılar! 🌟</span></div>
+  <small>افتح هذه الصفحة في أي وقت — تقدّمك محفوظ تلقائيًا على هذا الجهاز.</small>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+/* ============================================================
+   DATA  —  كل المحتوى من ملف الدراسة
+   B('...') = فراغ يملؤه الطالب
+============================================================ */
+const B = (ph) => ({b: ph});
+
+const SECTIONS = [
+  {
+    id:"s1", num:"القسم الأول", emoji:"📖", color:"var(--s1)",
+    titleAr:"عناصر القصة", titleTr:"Hikâye Unsurları",
+    intro:"كل قصة تتكوّن من أربعة عناصر أساسية: مَن (الشخصيات)؟ وأين (المكان)؟ ومتى (الزمان)؟ وماذا حدث (الحدث الرئيسي)؟",
+    items:[
+      { id:"kisiler", ico:"👥", titleTr:"Kişiler (Şahıs Kadrosu)", titleAr:"الشخصيات",
+        question:"Hikâyedeki kişiler kimlerdir?",
+        explainAr:"مَن هم الأشخاص (الشخصيات) في القصة؟",
+        noteAr:"ضع أسماء الشخصيات في الفراغ.",
+        parts:["Hikâyedeki kişiler ", B("الاسم الأول"), " ve ", B("الاسم الثاني"), "'dir."] },
+      { id:"mekan", ico:"📍", titleTr:"Yer (Mekân)", titleAr:"المكان",
+        question:"Olay nerede geçmektedir?",
+        explainAr:"أين يقع الحدث؟ (المكان)",
+        noteAr:"ضع اسم المكان في الفراغ. (نختار da’ أو de’ حسب انسجام الحركات)",
+        parts:["Olay ", B("اسم المكان"), "'da/de geçmektedir."] },
+      { id:"zaman", ico:"⏰", titleTr:"Zaman", titleAr:"الزمان",
+        question:"Olay ne zaman yaşanmıştır?",
+        explainAr:"متى حدثت القصة؟ (الزمان)",
+        noteAr:"ضع الزمان المذكور في النص في الفراغ.",
+        parts:["Olay ", B("الزمان"), " zamanında yaşanmıştır."] },
+      { id:"olay", ico:"⚡", titleTr:"Olay (Ana Olay)", titleAr:"الحدث الرئيسي",
+        question:"Hikâyedeki ana olay nedir?",
+        explainAr:"ما هو الحدث الرئيسي في القصة باختصار شديد؟",
+        noteAr:"الصيغة: الحدث هو أنّ (اسم البطل) قام بـ (الفعل). ضع اسم البطل وما فعله في الفراغين.",
+        parts:["Olay, ", B("اسم البطل"), "'nın ", B("ما فعله"), " olmasıdır."] },
+    ]
+  },
+  {
+    id:"s2", num:"القسم الثاني", emoji:"🧩", color:"var(--s2)",
+    titleAr:"المشكلة والحل", titleTr:"Problem ve Çözüm",
+    intro:"الخطوات الثلاث: ١) نستخرج المشكلة، ٢) نقترح حلًّا، ٣) نكتب جملة السبب الثابتة لنضمن العلامة الكاملة.",
+    items:[
+      { id:"problem", ico:"🧩", titleTr:"Metindeki Problem", titleAr:"استخراج المشكلة",
+        question:"Metindeki problem nedir?",
+        explainAr:"ما هي المشكلة الموجودة في النص؟",
+        noteAr:"اكتب المشكلة بكلمتين فقط في الفراغ.",
+        parts:["Metindeki problem, ", B("المشكلة بكلمتين"), " olmasıdır."] },
+      { id:"cozum", ico:"💡", titleTr:"Çözüm Üretmek", titleAr:"إيجاد الحل",
+        explainAr:"لو كنت مكانهم، كيف ستحل هذه المشكلة؟ اقترح خطوة الحل.",
+        noteAr:"اكتب خطوة الحل المقترحة في الفراغ.",
+        parts:["Bence çözüm, ", B("خطوة الحل المقترحة"), " yapmaktır."] },
+      { id:"gerekce", ico:"✅", titleTr:"Gerekçe", titleAr:"السبب (لضمان العلامة الكاملة)",
+        explainAr:"نكتب هذه الجملة دائمًا بعد الحل، ومعناها: «لأننا بهذا الشكل نستطيع حل المشكلة».",
+        noteAr:"تُكتب كما هي تمامًا بعد جملة الحل مباشرةً.",
+        parts:["Çünkü bu şekilde problemi çözebiliriz."] },
+    ]
+  },
+  {
+    id:"s3", num:"القسم الثالث", emoji:"⭐", color:"var(--s3)",
+    titleAr:"تقييم المقروء ونقده", titleTr:"Değerlendirme ve Eleştiri",
+    intro:"اختر قالبًا واحدًا فقط من القالبين، احفظه غيبًا، واكتبه كما هو في الامتحان.",
+    items:[
+      { id:"olumlu", ico:"👍", titleTr:"Olumlu Eleştiri", titleAr:"النقد الإيجابي (المدح)",
+        explainAr:"«أعجبني هذا النص كثيرًا. لأن لغة النص واضحة جدًا ومفهومة. بالإضافة إلى أن موضوعه مثير للاهتمام. وقد علّمني النص أشياء جديدة.»",
+        noteAr:"استخدمه عندما تريد مدح النص.",
+        parts:["Bu metni çok beğendim. Çünkü metnin dili çok açık ve anlaşılır. Ayrıca konusu çok ilginç. Metin bana yeni şeyler öğretti."] },
+      { id:"olumsuz", ico:"👎", titleTr:"Olumsuz Eleştiri", titleAr:"النقد السلبي (ذكر السلبيات)",
+        explainAr:"«وجدتُ هذا النص ناقصًا قليلًا. لأن الجمل طويلة جدًا ويصعب فهمها أحيانًا. كان من الممكن استخدام جمل أقصر وأبسط.»",
+        noteAr:"استخدمه عندما يطلب المعلم ذكر السلبيات.",
+        parts:["Bu metni biraz eksik buldum. Çünkü cümleler çok uzun ve bazen anlamak zor. Daha kısa ve basit cümleler kullanılabilirdi."] },
+    ]
+  },
+  {
+    id:"s4", num:"القسم الرابع", emoji:"🎯", color:"var(--s4)",
+    titleAr:"تفسير النص", titleTr:"Metni Yorumlama",
+    intro:"الفكرة الرئيسية أو الموضوع: ما الذي يدور حوله النص بشكل عام؟",
+    items:[
+      { id:"anafikir", ico:"🎯", titleTr:"Ana Düşünce (Ana Fikir)", titleAr:"الفكرة الرئيسية / الموضوع",
+        question:"Metnin konusu veya ana fikri nedir?",
+        explainAr:"ما هو موضوع النص أو فكرته الرئيسية؟",
+        noteAr:"ضع الكلمة الأكثر تكرارًا في النص في الفراغ. (مثال: Doğa = الطبيعة)",
+        parts:["Metnin konusu ", B("الكلمة الأكثر تكرارًا"), "'dir."] },
+    ]
+  },
+];
+
+const TOTAL = SECTIONS.reduce((n,s)=>n+s.items.length,0);
+
+/* ============================================================
+   HELPERS
+============================================================ */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hasBlank = it => it.parts.some(p => typeof p !== "string");
+
+// canonical memorize string (blanks -> dotted span)
+function memHTML(parts){
+  return parts.map(p => typeof p==="string" ? esc(p) : `<span class="bd">.....</span>`).join("");
+}
+// plain text of fixed template (blanks omitted) — for speaking fixed sentences
+function plainText(parts){
+  return parts.map(p => typeof p==="string" ? p : "").join("").replace(/\s+/g," ").trim();
+}
+// practice line with inline inputs
+function practiceHTML(parts){
+  return parts.map(p => typeof p==="string"
+    ? `<span class="pp">${esc(p)}</span>`
+    : `<input class="bi pp" dir="auto" placeholder="${esc(p.b)}" size="${Math.max(8, p.b.length)}">`
+  ).join("");
+}
+
+/* ============================================================
+   RENDER
+============================================================ */
+const app = document.getElementById("app");
+const pills = document.getElementById("pills");
+let n = 0;
+
+SECTIONS.forEach(sec=>{
+  // nav pill
+  const a = document.createElement("a");
+  a.className="pill"; a.href="#"+sec.id; a.dataset.target=sec.id;
+  a.innerHTML = `<span class="n">${sec.id.slice(1)}</span> ${esc(sec.titleAr)}`;
+  pills.appendChild(a);
+
+  // section
+  const sc = document.createElement("section");
+  sc.className="section"; sc.id=sec.id; sc.style.setProperty("--sc", sec.color);
+  let cards = "";
+  sec.items.forEach(it=>{
+    n++;
+    const blanks = hasBlank(it);
+    const speakable = !blanks; // full fixed sentence -> speak whole memorize box
+
+    // build the facing rows (TR cell | AR cell)
+    let rows = "";
+    if(it.question){
+      // Row 1: TR question  |  AR explanation
+      rows += `
+        <div class="cell cell-tr">
+          <span class="flag flag-tr">◆ Türkçe — التركية</span>
+          <span class="lbl">Soru — السؤال</span>
+          <p class="qtext">${esc(it.question)}</p>
+          <button class="spk" data-text="${esc(it.question)}">🔊 Dinle</button>
+        </div>
+        <div class="cell cell-ar">
+          <span class="flag flag-ar">◆ العربية — الشرح</span>
+          <span class="lbl">الشرح</span>
+          <p class="extext">${esc(it.explainAr)}</p>
+        </div>`;
+      // Row 2: TR memorize  |  AR note
+      rows += `
+        <div class="cell cell-tr row-sep">
+          <div class="memorize">
+            <span class="mem-lbl">⭐ Ezberle <span class="ara">• للحفظ</span></span>
+            <div class="mem-text">${memHTML(it.parts)}</div>
+            ${speakable ? `<button class="spk" data-text="${esc(plainText(it.parts))}">🔊 Dinle</button>`:""}
+          </div>
+        </div>
+        <div class="cell cell-ar row-sep">
+          <span class="lbl">📝 ملاحظة</span>
+          <p class="notetext">${esc(it.noteAr)}</p>
+        </div>`;
+    } else {
+      // No question (templates to memorize): TR memorize | AR meaning
+      rows += `
+        <div class="cell cell-tr">
+          <span class="flag flag-tr">◆ Türkçe — التركية</span>
+          <div class="memorize">
+            <span class="mem-lbl">⭐ Ezberle <span class="ara">• احفظه كما هو</span></span>
+            <div class="mem-text ${it.parts[0].length>60?"long":""}">${memHTML(it.parts)}</div>
+            ${speakable ? `<button class="spk" data-text="${esc(plainText(it.parts))}">🔊 Dinle</button>`:""}
+          </div>
+        </div>
+        <div class="cell cell-ar">
+          <span class="flag flag-ar">◆ العربية — المعنى</span>
+          <p class="extext">${esc(it.explainAr)}</p>
+        </div>`;
+    }
+
+    // practice (only if blanks)
+    const practice = blanks ? `
+      <div class="practice">
+        <h4>✍️ جرّب بنفسك — املأ الفراغ</h4>
+        <div class="psent" data-practice>${practiceHTML(it.parts)}</div>
+        <button class="spk spk-assemble">🔊 اسمع جملتك</button>
+      </div>` : "";
+
+    // note strip for no-question cards
+    const noteStrip = (!it.question && it.noteAr) ? `
+      <div class="note-strip"><span class="lbl">📝 ملاحظة</span><p class="notetext">${esc(it.noteAr)}</p></div>` : "";
+
+    cards += `
+      <article class="card" data-id="${it.id}">
+        <div class="card-top">
+          <span class="badge-n">${n}</span>
+          <span class="ico">${it.ico}</span>
+          <div class="card-titles">
+            <span class="tt">${esc(it.titleTr)}</span>
+            <span class="ta">${esc(it.titleAr)}</span>
+          </div>
+          <span class="learned-flag">✓ تم الحفظ</span>
+        </div>
+        <div class="pair">${rows}</div>
+        ${practice}
+        ${noteStrip}
+        <div class="card-foot">
+          <button class="learn-btn" data-learn="${it.id}"><span class="bx">☐</span> حفظتُ هذا</button>
+        </div>
+      </article>`;
+  });
+
+  sc.innerHTML = `
+    <div class="sec-head">
+      <div class="sec-emoji">${sec.emoji}</div>
+      <div>
+        <div class="sec-num">${esc(sec.num)}</div>
+        <h2>${esc(sec.titleAr)} <span class="lat">${esc(sec.titleTr)}</span></h2>
+      </div>
+    </div>
+    <p class="sec-intro">${esc(sec.intro)}</p>
+    ${cards}`;
+  app.appendChild(sc);
+});
+
+/* ============================================================
+   STATE  (localStorage)
+============================================================ */
+const KEY = "turkce_okuma_v1";
+let state = {};
+try{ state = JSON.parse(localStorage.getItem(KEY) || "{}"); }catch(e){ state = {}; }
+state.learned = state.learned || {};
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} };
+
+function refreshProgress(){
+  const done = Object.values(state.learned).filter(Boolean).length;
+  document.getElementById("progTxt").textContent = `${done} / ${TOTAL}`;
+  const pct = Math.round(done/TOTAL*100);
+  document.getElementById("progBar").style.width = pct+"%";
+  document.getElementById("progPct").textContent = pct+"%";
+}
+function applyLearned(){
+  document.querySelectorAll(".card").forEach(c=>{
+    const on = !!state.learned[c.dataset.id];
+    c.classList.toggle("learned", on);
+    const bx = c.querySelector(".bx"); if(bx) bx.textContent = on ? "✓" : "☐";
+  });
+  refreshProgress();
+}
+
+/* ============================================================
+   SPEECH (Türkçe)
+============================================================ */
+let trVoice = null;
+function loadVoices(){
+  const vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  trVoice = vs.find(v=>/tr[-_]?TR/i.test(v.lang)) || vs.find(v=>/^tr\b/i.test(v.lang)) || null;
+}
+if(window.speechSynthesis){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+
+function speak(text, btn){
+  if(!window.speechSynthesis){ toast("النطق غير مدعوم في هذا المتصفح"); return; }
+  speechSynthesis.cancel();
+  document.querySelectorAll(".spk.playing").forEach(b=>b.classList.remove("playing"));
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "tr-TR"; u.rate = .88; u.pitch = 1;
+  if(trVoice) u.voice = trVoice;
+  if(btn){ btn.classList.add("playing"); u.onend = u.onerror = ()=>btn.classList.remove("playing"); }
+  speechSynthesis.speak(u);
+}
+
+/* ============================================================
+   EVENTS
+============================================================ */
+document.addEventListener("click", e=>{
+  // speak fixed text
+  const sp = e.target.closest(".spk[data-text]");
+  if(sp){ speak(sp.dataset.text, sp); return; }
+
+  // speak assembled practice sentence
+  const sa = e.target.closest(".spk-assemble");
+  if(sa){
+    const box = sa.closest(".practice").querySelector("[data-practice]");
+    let s=""; box.querySelectorAll(".pp").forEach(el=> s += (el.tagName==="INPUT" ? el.value : el.textContent));
+    speak(s.replace(/\s+/g," ").trim() || "boş", sa);
+    return;
+  }
+
+  // learn toggle
+  const lb = e.target.closest("[data-learn]");
+  if(lb){
+    const id = lb.dataset.learn;
+    state.learned[id] = !state.learned[id];
+    save(); applyLearned();
+    if(state.learned[id]) toast("أحسنت! 🌟 " );
+    if(Object.values(state.learned).filter(Boolean).length===TOTAL) celebrate();
+    return;
+  }
+
+  // reveal memorize in test mode
+  const mem = e.target.closest(".memorize");
+  if(mem && document.body.classList.contains("test")){ mem.classList.add("revealed"); return; }
+});
+
+/* nav active state (scroll-spy) */
+const pillEls = [...document.querySelectorAll(".pill")];
+const io = new IntersectionObserver(es=>{
+  es.forEach(en=>{
+    if(en.isIntersecting){
+      pillEls.forEach(p=>p.classList.toggle("active", p.dataset.target===en.target.id));
+    }
+  });
+},{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll(".section").forEach(s=>io.observe(s));
+
+/* test mode */
+const testBtn = document.getElementById("testBtn");
+testBtn.onclick = ()=>{
+  const on = document.body.classList.toggle("test");
+  testBtn.classList.toggle("on", on);
+  if(!on) document.querySelectorAll(".memorize.revealed").forEach(m=>m.classList.remove("revealed"));
+  toast(on ? "🧪 وضع الاختبار مفعّل" : "تم إيقاف وضع الاختبار");
+};
+
+/* theme */
+const themeBtn = document.getElementById("themeBtn");
+function applyTheme(){
+  const dark = state.theme==="dark";
+  document.body.classList.toggle("dark", dark);
+  themeBtn.textContent = dark ? "☀️" : "🌙";
+}
+themeBtn.onclick = ()=>{ state.theme = state.theme==="dark" ? "light":"dark"; save(); applyTheme(); };
+
+/* reset */
+document.getElementById("resetBtn").onclick = ()=>{
+  if(confirm("هل تريد مسح كل علامات «حفظتُ» والبدء من جديد؟")){
+    state.learned = {}; save(); applyLearned(); toast("تمت إعادة الضبط ✨");
+  }
+};
+
+/* toast */
+let toT;
+function toast(msg){
+  const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toT); toT=setTimeout(()=>t.classList.remove("show"),1800);
+}
+
+/* celebrate */
+function celebrate(){
+  toast("🎉 رائع! أتقنتَ كل البطاقات — أنت جاهز للامتحان!");
+  const emo=["🎉","⭐","🎊","🥳","✨","🏆","💫"];
+  for(let i=0;i<36;i++){
+    const s=document.createElement("span");
+    s.className="confetti"; s.textContent=emo[i%emo.length];
+    s.style.left=(i*2.8+Math.round((i*37)%6))+"%";
+    s.style.animationDuration=(2.4+(i%5)*.45)+"s";
+    s.style.animationDelay=((i%9)*.12)+"s";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),6000);
+  }
+}
+
+/* init */
+applyTheme();
+applyLearned();
+</script>
+</body>
+</html>
